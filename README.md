@@ -3,9 +3,15 @@
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.x-ee4c2c)
 
-Official implementation of the bachelor thesis **"Explanation-Guided Learning for Cardiac Arrhythmia
-Classification"** (*Học có hướng dẫn theo lời giải thích trong bài toán phân loại rối loạn nhịp tim*),
-Faculty of Information Technology, University of Science – VNU-HCM, 2025.
+Official implementation of the paper **"A Novel Approach to Arrhythmia Classification Using
+Explanations and Domain Expertise"** (ACIIDS 2026, Springer LNCS), which extends the bachelor thesis
+*"Explanation-Guided Learning for Cardiac Arrhythmia Classification"* (Faculty of Information
+Technology, University of Science – VNU-HCM, 2025).
+
+This repository is a clean re-implementation of the original thesis code, written after peer review.
+It retrains the model from scratch and reproduces the published results (macro F1 0.8575 vs 0.8571;
+see [Reproduction](#reproduction-with-this-codebase)). Trained checkpoints for all five folds are
+included in [`results/`](results/).
 
 Deep models classify ECGs well but often for the wrong reasons. EAGLe injects **clinical expert
 knowledge** into training: for a subset of records, a cardiologist-style mask marks *where* the
@@ -68,7 +74,7 @@ All numbers are macro averages over 5 stratified folds on CPSC 2018 (mean ± std
 | **SE-ResNet34 + EGL** | **0.3374 ± 0.0216** | **0.5241 ± 0.0095** | **0.8426** |
 
 Backbone selection (ResNet18/34/50, SE-ResNet vs. CBAM-ResNet), full per-class tables and qualitative
-saliency maps are in the [thesis](docs/thesis.pdf) (Chapter 4, in Vietnamese).
+saliency maps are in the paper and the thesis (Chapter 4, in Vietnamese).
 
 ### Reproduction with this codebase
 
@@ -104,7 +110,6 @@ class, are in [`docs/results/metrics.json`](docs/results/metrics.json) and
 ├── configs/default.yaml        # all data / training / EGL / evaluation settings
 ├── data/README.md              # dataset download and expected layout
 ├── docs/
-│   ├── thesis.pdf              # full thesis (Vietnamese)
 │   └── results/                # reproduced metrics and figures
 ├── eagle/
 │   ├── data/                   # CPSC2018 dataset, k-fold loaders, signal pre-processing
@@ -126,8 +131,8 @@ class, are in [`docs/results/metrics.json`](docs/results/metrics.json) and
 ### 1. Install
 
 ```bash
-git clone https://github.com/hothephuc/EAGLe_explanation_attention_guided_learning_for_time_series.git
-cd EAGLe_explanation_attention_guided_learning_for_time_series
+git clone https://github.com/hothephuc/EAGL_explanation_guided_learning_for_time_series.git
+cd EAGL_explanation_guided_learning_for_time_series
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt   # install the CUDA build of PyTorch first if you train on GPU
 ```
@@ -215,6 +220,21 @@ pytest tests
 Supervised by **Prof. Dr. Lê Hoài Bắc** and **MSc. Nguyễn Ngọc Đức**, University of Science – VNU-HCM.
 
 ## Citation
+
+If you use this code, please cite the paper:
+
+```bibtex
+@inproceedings{nguyen2026novel,
+  title     = {A Novel Approach to Arrhythmia Classification Using Explanations and Domain Expertise},
+  author    = {Nguyen Bao, Tuan and Ho The, Phuc and Le, Bac},
+  booktitle = {Intelligent Information and Database Systems (ACIIDS 2026)},
+  series    = {Lecture Notes in Computer Science},
+  publisher = {Springer},
+  year      = {2026}
+}
+```
+
+The bachelor thesis:
 
 ```bibtex
 @thesis{nguyen2025eagle,
