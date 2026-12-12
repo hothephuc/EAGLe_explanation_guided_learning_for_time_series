@@ -131,8 +131,8 @@ class, are in [`docs/results/metrics.json`](docs/results/metrics.json) and
 ### 1. Install
 
 ```bash
-git clone https://github.com/hothephuc/EAGL_explanation_guided_learning_for_time_series.git
-cd EAGL_explanation_guided_learning_for_time_series
+git clone https://github.com/hothephuc/EAGLe_explanation_guided_learning_for_time_series.git
+cd EAGLe_explanation_guided_learning_for_time_series
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt   # install the CUDA build of PyTorch first if you train on GPU
 ```
